@@ -1,0 +1,332 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <title>分布式故障诊断后台管理系统</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta content="width=device-width, initial-scale=1.0" name="viewport">
+    <meta content="" name="keywords">
+    <meta content="" name="description">
+    <link rel="preconnect" href="https://fonts.googleapis.com/">
+    <link rel="preconnect" href="https://fonts.gstatic.com/" crossorigin="">
+    <link href="{% static 'css/css2.css' %}" rel="stylesheet">
+    <link href="{% static 'css/all.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap-icons.css' %}" rel="stylesheet">
+    <link href="{% static 'css/owl.carousel.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/bootstrap.min.css' %}" rel="stylesheet">
+    <link href="{% static 'css/style.css' %}" rel="stylesheet">
+    <link rel="shortcut icon" type="image/x-icon" href="{% static 'favicon.ico' %}">
+    <link rel="stylesheet" type="text/css" href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap4.min.css">
+    <script type="text/javascript" src="https://code.jquery.com/jquery-3.3.1.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap4.min.js"></script>
+    <script src="https://code.jquery.com/ui/1.12.1/jquery-ui.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.24.0/moment.min.js"></script>
+    <link rel="stylesheet" href="https://code.jquery.com/ui/1.12.1/themes/base/jquery-ui.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/css/bootstrap-datepicker.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap-datepicker/1.9.0/js/bootstrap-datepicker.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/moment.js/2.29.1/moment.min.js"></script>
+
+</head>
+
+<body >
+<div id="spinner" class="show bg-white position-fixed translate-middle w-100 vh-100 top-50 start-50 d-flex align-items-center justify-content-center">
+    <div class="spinner-border text-primary" style="width: 3rem; height: 3rem;" role="status">
+        <span class="sr-only">加载中...</span>
+    </div>
+</div>
+
+<div class="bg-light" >
+<div class="sidebar pe-3 pt-3" >
+<nav class="navbar bg-white left-bar">
+        <a href="{% url 'management:fault_management' %}" class="navbar-brand navbar-brand-custom ms-3 me-3 mb-3">
+            <h3 class="text-primary"><svg t="1688363005913" class="icon" viewBox="0 0 1024 1024" version="1.1" xmlns="http://www.w3.org/2000/svg" p-id="3150" width="32" height="32"><path d="M744.277333 501.717333l179.797334 103.808v207.616l-179.797334 103.808-179.797333-103.808v-207.616l179.797333-103.808z m-461.866666 0l179.797333 103.808v207.616l-179.818667 103.808-179.797333-103.808v-207.616l179.797333-103.808z m461.866666 73.898667l-115.818666 66.858667v133.696l115.818666 66.858666 115.797334-66.858666v-133.696l-115.797334-66.858667z m-461.888 0l-115.797333 66.858667v133.696l115.797333 66.858666 115.797334-66.858666v-133.696l-115.797334-66.858667zM513.344 101.717333l179.797333 103.808v207.616l-179.797333 103.808-179.797333-103.808V205.525333l179.797333-103.808z m-0.021333 73.898667l-115.797334 66.858667v133.696l115.797334 66.858666 115.797333-66.858666v-133.696l-115.797333-66.858667z" fill="#009CFF" p-id="3151"></path></svg>后台管理系统</h3>
+        </a>
+    <div class="navbar-nav navbar-nav-custom">
+        <a href="{% url 'management:fault_management' %}" class="nav-item nav-link"><i class="fa-solid fa-bug"></i>故障管理</a>
+        <a href="{% url 'management:retrieve_logs' %}" class="nav-item nav-link"><i class="fa-solid fa-book-bookmark"></i>调取日志</a>
+        <a href="{% url 'management:model_management' %}" class="nav-item nav-link"><i class="fa-solid fa-square-poll-horizontal"></i>模型管理</a>
+        <a href="{% url 'management:account_management' %}" class="nav-item nav-link active"><i class="fa-solid fa-users fa-bounce"></i>账号管理</a>
+        <a href="{% url 'management:personal_information_admin' %}" class="nav-item nav-link"><i class="fa-solid fa-circle-user"></i>个人信息</a>
+    </div>
+</nav>
+
+</div>
+</div>
+<div class="content pe-3 bg-light">
+        <nav class="navbar navbar-expand bg-white px-4 py-0 mb-3 mt-3">
+            <a href="#" class="sidebar-toggler flex-shrink-0">
+                <i class="fa fa-bars"></i>
+            </a>
+            <h4 class="mb-0 ms-4">账号管理</h4>
+            <div class="navbar-nav align-items-center ms-auto">
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                        <i class="fa fa-bell me-lg-2"></i>
+                        <span class="d-none d-lg-inline-flex">通知</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                        <a href="#" class="dropdown-item">
+                            <div class="d-flex align-items-center">
+                                <div class="ms-2">
+                                    <h6 class="fw-normal mb-0">收到一条系统通知</h6>
+                                    <small>15 minutes ago</small>
+                                </div>
+                            </div>
+                        </a>
+                        <hr class="dropdown-divider">
+                        <a href="#" class="dropdown-item">
+                            <div class="d-flex align-items-center">
+                                <div class="ms-2">
+                                    <h6 class="fw-normal mb-0">收到一条系统通知</h6>
+                                    <small>20 minutes ago</small>
+                                </div>
+                            </div>
+                        </a>
+                        <hr class="dropdown-divider">
+                        <a href="#" class="dropdown-item text-center">查看所有通知</a>
+                    </div>
+                </div>
+                <div class="nav-item dropdown">
+                    <a href="#" class="nav-link dropdown-toggle" data-bs-toggle="dropdown">
+                        <img class="rounded-circle me-lg-2" src="{{ account_information.avatar_url }}" alt="" style="width: 40px; height: 40px;">
+                        <span class="d-none d-lg-inline-flex">{% if account_information.username %}{{ account_information.username }}{% else %}还没有数据呢，请点击用户名上传{% endif %}</span>
+                    </a>
+                    <div class="dropdown-menu dropdown-menu-end bg-light border-0 rounded-0 rounded-bottom m-0">
+                    <a href="{% url 'management:personal_information_admin' %}" class="dropdown-item centered">个人信息</a>
+                        <hr class="dropdown-divider">
+                        <a href="{% url 'sign_in' %}" class="dropdown-item centered">退出</a>
+                    </div>
+                </div>
+            </div>
+        </nav>
+
+    <div class="bg-white ps-3 pt-4 pb-3 pe-3 sticky-top"  id="mid-bar">
+    <div id="myCustomTopBar2" class="row">
+        <div class="col-sm-12 col-md-2">
+            创建时间：
+            <input type="text" id="create-time-start" class="datepicker col-sm-12 col-md-2  custom-placeholder form-control bg-transparent" placeholder="开始日期">
+        </div>
+        <div class="col-sm-12 col-md-1"><i class="fa-solid fa-arrow-left-long"></i><i class="fa-regular fa-calendar-check"></i><i class="fa-solid fa-arrow-right-long"></i></div>
+        <div class="col-sm-12 col-md-2">
+            创建时间：
+            <input type="text" id="create-time-end" class="datepicker col-sm-12 col-md-2  custom-placeholder form-control bg-transparent" placeholder="结束日期">
+        </div>
+        <div class="col-sm-12 col-md-1"></div>
+        <div class="col-sm-12 col-md-2">
+            上次登入时间：
+            <input type="text" id="login-time-start" class="datepicker col-sm-12 col-md-2  custom-placeholder form-control bg-transparent" placeholder="开始日期">
+        </div>
+        <div class="col-sm-12 col-md-1"><i class="fa-solid fa-arrow-left-long"></i><i class="fa-regular fa-calendar-check"></i><i class="fa-solid fa-arrow-right-long"></i></div>
+        <div class="col-sm-12 col-md-2">
+            上次登入时间：
+            <input type="text" id="login-time-end" class="datepicker  col-sm-12 col-md-2  custom-placeholder form-control bg-transparent" placeholder="结束日期">
+        </div>
+        <div class="col-sm-12 col-md-1"></div>
+    </div>
+    <div id="myCustomTopBar1" class="row mb-3">
+        <div class="col-sm-12 col-md-2">
+            每页显示：
+            <select id="page-length" class="form-select">
+                <option value="9">默认</option>
+                <option value="10">10条</option>
+                <option value="20">20条</option>
+                <option value="50">50条</option>
+                <option value="100">100条</option>
+                <option value="200">200条</option>
+                <option value="500">500条</option>
+            </select>
+        </div>
+        <div class="col-sm-12 col-md-1"></div>
+        <div class="col-sm-12 col-md-2">
+            搜索账号：
+            <input class="form-control bg-transparent" type="text" id="search-account" placeholder="输入账号">
+        </div>
+        <div class="col-sm-12 col-md-1"></div>
+        <div class="col-sm-12 col-md-3">
+            添加账户：
+            <button type="button" class="btn btn-sm btn-primary add-button-account col-sm-12 col-md-2" data-toggle="modal" data-target="#addAccountModal">添加账户</button>
+        </div>
+        <div class="col-sm-12 col-md-1"></div>
+    </div>
+</div>
+
+    <div class="bg-white p-4 mt-3 mb-3 table-account">
+            <table class="table" id="accountTable">
+                <thead>
+                <tr>
+                    <th scope="col">账号序号</th>
+                    <th scope="col">账号</th>
+                    <th scope="col">创建时间</th>
+                    <th scope="col">上次登入时间</th>
+                    <th scope="col">密码</th>
+                    <th scope="col">操作</th>
+                </tr>
+                </thead>
+                <tbody>
+                {% for account in accounts %}
+                <tr>
+                    <th scope="row">{{ forloop.counter }}</th>
+                    <td class="word-break">{{ account.account }}</td>
+                    <td>{{ account.created }}</td>
+                    <td>{{ account.last_login }}</td>
+                    <td class="word-break password">{{ account.password }}</td>
+                    <td >
+                        <button class="btn btn-outline-primary btn-sm btn-white changepassword-button" onclick="bindChangePasswordEvent(this)" id="change_password-btn">修改密码</button>
+                        <button class="btn btn-outline-danger btn-sm btn-white delete-button-account" id="delete_account-btn" onclick="deleteAccount(this)">删除</button>
+                    </td>
+                </tr>
+                {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+
+<a href="#" class="btn btn-lg btn-primary btn-lg-square back-to-top"><i class="fa-solid fa-up-long"></i></a>
+<script src="{% static 'js/bootstrap.bundle.min.js' %}" type="text/javascript"></script>
+<script src="{% static 'js/main.js' %}" type="text/javascript"></script>
+<script src="{% static 'js/rocket-loader.min.js' %}" data-cf-settings="3029259e35d7bc1c98cd40a8-|49" defer></script>
+<script src="{% static 'js/Confirmation-box.js' %}"></script>
+<script src="{% static 'js/table_account.js' %}"></script>
+<script>
+$(document).ready(function() {
+    $('.add-button-account').click(function() {
+        $('#addAccountModal').modal('show');
+    });
+    $('#cancle-addAccountModal').click(function() {
+        $('#addAccountModal').modal('hide');
+    });
+
+    // 绑定到你的确定按钮上，而不是模态框的关闭按钮上
+    $('#addAccountButton').click(function() {
+        const email = document.querySelector("#email").value;
+        const password = document.querySelector("#password").value;
+
+        if (!validateInput(email, password)) {
+            return;
+        }
+
+        fetch('/management/add_account/', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({email: email, password: password})
+        }).then(response => response.json()).then(data => {
+            if (data.success) {
+                location.reload();  // 刷新页面来显示新的账户
+            } else {
+                alert(data.error);  // 显示错误信息
+            }
+        });
+
+        $('#addAccountModal').modal('hide');
+    });
+});
+
+function validateInput(email, password) {
+    const emailRegex = /\S+@\S+\.\S+/;  // 一个基础的email验证正则表达式
+    if (!emailRegex.test(email)) {
+        alert('邮箱格式不正确');
+        return false;
+    }
+
+    const passwordRegex = /^[a-zA-Z0-9_!@#$%^&*()+=-{}[\]:;<>?,.]{8,}$/;  // 密码的验证正则表达式
+    if (!passwordRegex.test(password)) {
+        alert('密码格式不正确，请输入8位及以上的数字、字母或字符');
+        return false;
+    }
+
+    return true;
+}
+</script>
+<!-- 提示框，提示是否确认删除和修改密码的框框 -->
+<div class="modal fade" id="confirmModal-account" tabindex="-1" role="dialog" aria-labelledby="confirmModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="confirmModalLabel">删除确认</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="关闭" id="cancelButton-account0">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                确定要删除这个账号吗？
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary m-2" data-dismiss="modal" id="cancelButton-account1">取消</button>
+                <button type="button" class="btn btn-danger" id="confirmDelete-account" onclick=confirmDelete()>确定删除</button>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="modal fade" id="changePasswordModal" tabindex="-1" aria-labelledby="changePasswordModalLabel" aria-hidden="true">
+    <div class="modal-dialog">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="changePasswordModalLabel">修改密码</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" id="changePasswordModal0">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="input-group">
+                    <input type="password" id="newPassword" class="form-control" placeholder="输入新密码">
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" data-dismiss="modal" id="changePasswordModal1">关闭</button>
+                <button type="button" class="btn btn-primary" id="saveNewPassword" onclick=applyPasswordChange()>保存新密码</button>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- 提示信息框 -->
+<div class="modal fade" id="addAccountModal" tabindex="-1" aria-labelledby="addAccountModalLabel" aria-hidden="true">
+  <div class="modal-dialog">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title" id="addAccountModalLabel">添加账户</h5>
+      </div>
+      <div class="modal-body">
+        <form id="addAccountForm">
+          <div class="form-group">
+            <label for="email">Email:</label>
+            <input type="email" class="form-control" id="email" required>
+          </div>
+          <div class="form-group">
+            <label for="password">密码:</label>
+            <input type="password" class="form-control" id="password" required>
+          </div>
+        </form>
+      </div>
+      <div class="modal-footer">
+        <button type="button" class="btn btn-secondary" data-dismiss="modal" id="cancle-addAccountModal">关闭</button>
+        <button type="button" class="btn btn-primary" id="addAccountButton">确定</button>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="modal fade" id="messageModal" tabindex="-1" role="dialog" aria-labelledby="messageModalLabel" aria-hidden="true">
+    <div class="modal-dialog" role="document">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title" id="messageModalLabel">消息</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="关闭" id="passwordChangeButton-message1">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-primary" data-dismiss="modal" id="passwordChangeButton-message2">确定</button>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</body>
+</html>

@@ -1,0 +1,12 @@
+{
+  "extends": "stylelint-config-standard",
+  "ignoreFiles": [
+    "**/*.css",
+    "**/*.html",
+    "node_modules/**"
+  ],
+  "files": [
+    "C:\\学习\\软件杯\\moban6525\\FaultModification.html"
+  ],
+  "customSyntax": "stylelint-html"
+}
